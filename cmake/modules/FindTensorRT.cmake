@@ -60,7 +60,7 @@ macro(find_trt_library libname)
     add_library(TensorRT::${libname} SHARED IMPORTED GLOBAL)
     set_target_properties(TensorRT::${libname} PROPERTIES
         IMPORTED_LOCATION "${TensorRT_${libname}_LIBRARY}"
-        INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${TensorRT_INCLUDE_DIR}"
+        INTERFACE_INCLUDE_DIRECTORIES "${TensorRT_INCLUDE_DIR}"
     )
   endif()
 endmacro()
