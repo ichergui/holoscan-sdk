@@ -207,9 +207,6 @@ if(${HOLOSCAN_CACHE_DIR} STREQUAL " ")
     set(HOLOSCAN_CACHE_DIR "${CMAKE_SOURCE_DIR}/.cache" CACHE)
 endif()
 
-check_cache_dir(HOLOSCAN_CACHE_DIR)
-configure_cpm(HOLOSCAN_CACHE_DIR)
-
 if(HOLOSCAN_USE_CCACHE)
     configure_ccache(HOLOSCAN_CACHE_DIR)
 endif()

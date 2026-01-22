@@ -31,7 +31,7 @@
 
 #include "yaml-cpp/yaml.h"
 
-#include "concurrentqueue.h"
+#include "concurrentqueue/moodycamel/concurrentqueue.h"
 #include "holoscan/core/arg.hpp"
 #include "holoscan/core/component_spec.hpp"
 #include "holoscan/core/domain/tensor.hpp"

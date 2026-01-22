@@ -13,23 +13,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# https://docs.rapids.ai/api/rapids-cmake/stable/command/rapids_find_package.html#
-include(${rapids-cmake-dir}/cpm/find.cmake)
-
-rapids_cpm_find(tl-expected 1.1.0
-    GLOBAL_TARGETS tl::expected expected
-
-    CPM_ARGS
-
-    GITHUB_REPOSITORY TartanLlama/expected
-    GIT_TAG v1.1.0
-    GIT_SHALLOW TRUE
-
-    OPTIONS
-    "EXPECTED_BUILD_TESTS OFF"
-    EXCLUDE_FROM_ALL
-)
-
-# Set 'tl-expected_SOURCE_DIR' with PARENT_SCOPE so that
-# root project can use it to include headers
-set(tl-expected_SOURCE_DIR ${tl-expected_SOURCE_DIR} PARENT_SCOPE)
+rapids_find_package(tl-expected 1.1.0 REQUIRED)

@@ -13,6 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+find_package(magic_enum 0.9.7 REQUIRED)
+get_target_property(MAGIC_ENUM_INCLUDE_DIRS magic_enum::magic_enum INTERFACE_INCLUDE_DIRECTORIES)
+
 holoscan_pybind11_module(holoviz
     holoviz.cpp
     ../../core/emitter_receiver_registry.cpp
@@ -23,5 +26,5 @@ target_link_libraries(holoviz_python
 
 target_include_directories(holoviz_python
     PUBLIC
-        $<BUILD_INTERFACE:${magic_enum_SOURCE_DIR}/include>
+        ${MAGIC_ENUM_INCLUDE_DIRS}
 )

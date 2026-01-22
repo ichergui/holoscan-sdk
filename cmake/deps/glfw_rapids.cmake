@@ -68,22 +68,4 @@ if(NOT Wayland_FOUND)
     message(FATAL_ERROR "Wayland not found. Please install Wayland development files ('sudo apt-get install libwayland-dev') and try again.")
 endif()
 
-rapids_cpm_find(GLFW 3.4
-    GLOBAL_TARGETS glfw
-
-    CPM_ARGS
-
-    GITHUB_REPOSITORY glfw/glfw
-    GIT_TAG 3.4
-    OPTIONS
-    "BUILD_SHARED_LIBS OFF"
-    "CXXOPTS_BUILD_EXAMPLES OFF"
-    "CXXOPTS_BUILD_TESTS OFF"
-    "GLFW_BUILD_X11 ON"
-    "GLFW_BUILD_WAYLAND ON"
-    "GLFW_BUILD_TESTS OFF"
-    "GLFW_BUILD_EXAMPLES OFF"
-    "GLFW_BUILD_DOCS OFF"
-    "GLFW_INSTALL OFF"
-    EXCLUDE_FROM_ALL
-)
+rapids_find_package(glfw3 3.4.0 REQUIRED)

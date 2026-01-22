@@ -13,22 +13,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# https://docs.rapids.ai/api/rapids-cmake/stable/command/rapids_find_package.html#
-include(${rapids-cmake-dir}/cpm/find.cmake)
-
-rapids_cpm_find(nvtx3 3.3
-    GLOBAL_TARGETS nvtx3-c nvtx3-cpp
-    CPM_ARGS
-    GITHUB_REPOSITORY NVIDIA/NVTX
-    GIT_TAG v3.3.0-c-cpp
-    GIT_SHALLOW TRUE
-    EXCLUDE_FROM_ALL
-)
-
-if(nvtx3_ADDED)
-    # Install the headers needed for development with the SDK
-    install(DIRECTORY ${nvtx3_SOURCE_DIR}/include/nvtx3/
-        DESTINATION include/3rdparty/nvtx3
-        COMPONENT "holoscan-dependencies"
-        )
-endif()
+find_package(nvtx3 3.3.0 REQUIRED)

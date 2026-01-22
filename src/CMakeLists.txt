@@ -75,6 +75,7 @@ endfunction()
 # ##############################################################################
 # # Add library holoscan::spdlog_logger
 # ##############################################################################
+find_package(spdlog 1.14.1 REQUIRED)
 add_holoscan_library(spdlog_logger common/logger/spdlog_logger.cpp)
 target_link_libraries(spdlog_logger
     PUBLIC
@@ -125,16 +126,24 @@ target_link_libraries(holoscan_matx
 # ##############################################################################
 # # Add library holoscan::profiler
 # ##############################################################################
+
+find_package(nvtx3 3.3.0 REQUIRED)
+get_target_property(NVTX3_INCLUDE_DIRS nvtx3::nvtx3-c INTERFACE_INCLUDE_DIRECTORIES)
+
+message(STATUS  "NVTX3_INCLUDE_DIR: ${NVTX3_INCLUDE_DIRS}")
+
+
 add_holoscan_library(profiler
     profiler/profiler.cpp)
+
 target_link_libraries(profiler
     PUBLIC
-        nvtx3-cpp
+        nvtx3::nvtx3-cpp
 )
+
 target_include_directories(profiler
     PUBLIC
-      $<BUILD_INTERFACE:${nvtx3_SOURCE_DIR}/include>
-      $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/3rdparty>
+      ${NVTX3_INCLUDE_DIRS}
 )
 
 # ##############################################################################
@@ -148,18 +157,28 @@ add_holoscan_library(pose_tree
     pose_tree/pose_tree_ucx_server.cpp
 )
 
-# Note: holoscan::pose_tree depends on holoscan::core and holoscan::eigen3,
+# Note: holoscan::pose_tree depends on holoscan::core and Eigen3::Eigen,
 # but we can separate the core pose tree module (which doesn't depend on the Holoscan SDK)
 # into `holoscan::pose_tree_core` later if needed.
 target_link_libraries(pose_tree
     PUBLIC
         holoscan::core
-        holoscan::eigen3
+        Eigen3::Eigen
 )
 
 # ##############################################################################
 # # Add library: holoscan::core
 # ##############################################################################
+
+find_package(dlpack 1.0 REQUIRED)
+find_package(tl-expected 1.1.0 REQUIRED)
+find_package(CLI11 2.3.2 REQUIRED)
+find_package(magic_enum 0.9.7 REQUIRED)
+
+get_target_property(DLPACK_INCLUDE_DIRS dlpack::dlpack INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(TL_EXPECTED_INCLUDE_DIRS tl::expected INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(CLI11_INCLUDE_DIRS CLI11::CLI11 INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(MAGIC_ENUM_INCLUDE_DIRS magic_enum::magic_enum INTERFACE_INCLUDE_DIRECTORIES)
 
 set(CORE_PROTO_FILES
     core/distributed/proto/app_driver.proto
@@ -327,11 +346,9 @@ target_link_libraries(core
         GXF::std
         GXF::ucx
         yaml-cpp
-        holoscan::eigen3
-    INTERFACE
-        ucxx::ucxx
+        Eigen3::Eigen
     PRIVATE
-        hwloc
+        PkgConfig::hwloc
         gRPC::grpc++
         gRPC::grpc++_reflection
         protobuf::libprotobuf
@@ -340,13 +357,10 @@ target_link_libraries(core
 
 target_include_directories(core
     PUBLIC
-      $<BUILD_INTERFACE:${tl-expected_SOURCE_DIR}/include>
-      $<BUILD_INTERFACE:${dlpack_SOURCE_DIR}/include>
-      $<BUILD_INTERFACE:${cli11_SOURCE_DIR}/include>
-      $<BUILD_INTERFACE:${magic_enum_SOURCE_DIR}/include>
-      $<BUILD_INTERFACE:${nlohmann_json_SOURCE_DIR}/single_include>
-      $<BUILD_INTERFACE:${concurrent_queue_SOURCE_DIR}>
-      $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/3rdparty>
+      ${TL_EXPECTED_INCLUDE_DIRS}
+      ${DLPACK_INCLUDE_DIRS}
+      ${CLI11_INCLUDE_DIRS}
+      ${MAGIC_ENUM_INCLUDE_DIRS}
 )
 
 # ##############################################################################

@@ -49,18 +49,9 @@ else()
 endif()
 message(STATUS "TORCH_CUDA_ARCH_LIST: ${TORCH_CUDA_ARCH_LIST}")
 
-# Find Torch
-find_package(Python3 COMPONENTS Interpreter QUIET)
-set(PYTHON_MAJOR_MINOR "${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}")
-set(TORCH_SEARCH_DIRS
-  "/usr/local/lib/python${PYTHON_MAJOR_MINOR}/dist-packages"
-  "/usr/lib/python${PYTHON_MAJOR_MINOR}/dist-packages"
-  "/usr/local/lib/python${PYTHON_MAJOR_MINOR}/site-packages"
-  "/usr/lib/python${PYTHON_MAJOR_MINOR}/site-packages"
-  "$ENV{HOME}/.local/lib/python${PYTHON_MAJOR_MINOR}/site-packages"
-  "/opt/nvidia/torch"
-)
-find_package(Torch 2.8 REQUIRED CONFIG PATHS ${TORCH_SEARCH_DIRS})
+# Find dependencies
+find_package(Torch REQUIRED)
+find_package(dlpack 1.0 REQUIRED)
 
 # Create the holoinfer torch backend library
 add_library(holoinfer_torch SHARED core.cpp)
@@ -86,6 +77,6 @@ target_include_directories(holoinfer_torch
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../..>
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../../include>
-        $<BUILD_INTERFACE:${dlpack_SOURCE_DIR}/include>
+        ${dlpack_INCLUDE_DIRS}
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>
     )

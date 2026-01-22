@@ -19,7 +19,7 @@
 
 #include <string>
 
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 #include "holoscan/core/component_spec.hpp"
 
 namespace holoscan {

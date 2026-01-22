@@ -31,7 +31,7 @@
 
 // the default range for enums is 128 which is not enough for the Key enum, increase to 512
 #define MAGIC_ENUM_RANGE_MAX 512  // NOLINT(cppcoreguidelines-macro-usage)
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 
 #include "../../core/component_util.hpp"
 #include "../operator_util.hpp"

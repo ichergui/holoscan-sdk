@@ -15,7 +15,9 @@
 # limitations under the License.
 #
 
-find_package(ONNXRuntime REQUIRED)
+find_package(PkgConfig)
+pkg_check_modules(libonnxruntime REQUIRED IMPORTED_TARGET GLOBAL libonnxruntime>=1.21.0)
+find_package(dlpack 1.0 REQUIRED)
 add_library(holoinfer_ort SHARED core.cpp)
 add_library(holoscan::infer::onnx_runtime ALIAS holoinfer_ort)
 set_target_properties(holoinfer_ort PROPERTIES
@@ -27,7 +29,7 @@ set_target_properties(holoinfer_ort PROPERTIES
 )
 target_link_libraries(holoinfer_ort
     PRIVATE
-        ONNXRuntime::ONNXRuntime
+        PkgConfig::libonnxruntime
         CUDA::cudart
         holoscan::logger
         holoscan::holoinfer_utils
@@ -39,6 +41,6 @@ target_include_directories(holoinfer_ort
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../..>
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../../include>
-        $<BUILD_INTERFACE:${dlpack_SOURCE_DIR}/include>
+        ${dlpack_INCLUDE_DIRS}
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>
     )

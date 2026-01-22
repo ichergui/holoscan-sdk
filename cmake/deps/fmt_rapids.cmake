@@ -13,27 +13,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# https://docs.rapids.ai/api/rapids-cmake/stable/command/rapids_cpm_find.html
-include(${rapids-cmake-dir}/cpm/find.cmake)
-
-rapids_cpm_find(fmt 11.0.2
-    GLOBAL_TARGETS fmt fmt-header-only
-    BUILD_EXPORT_SET ${HOLOSCAN_PACKAGE_NAME}-exports
-    CPM_ARGS
-
-    GITHUB_REPOSITORY fmtlib/fmt
-    GIT_TAG 11.0.2
-    GIT_SHALLOW TRUE
-
-    OPTIONS
-    "FMT_INSTALL ON"
-    EXCLUDE_FROM_ALL
-)
-
-if(fmt_ADDED)
-    # Install the headers needed for development with the SDK
-    install(DIRECTORY ${fmt_SOURCE_DIR}/include/fmt
-        DESTINATION "include"
-        COMPONENT "holoscan-dependencies"
-        )
-endif()
+find_package(fmt 11.0.2 REQUIRED)

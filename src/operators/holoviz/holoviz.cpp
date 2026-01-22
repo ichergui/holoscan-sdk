@@ -26,7 +26,7 @@
 #include <utility>
 #include <vector>
 
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 
 #include "holoscan/core/application.hpp"
 #include "holoscan/core/condition.hpp"

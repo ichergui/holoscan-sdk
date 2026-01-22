@@ -49,6 +49,15 @@ set_target_properties(holoinfer_utils PROPERTIES
     VERSION ${PROJECT_VERSION}
 )
 
+find_package(CUDAToolkit REQUIRED)
+find_package(dlpack 1.0 REQUIRED)
+find_package(tl-expected 1.1.0 REQUIRED)
+find_package(CLI11 2.3.2 REQUIRED)
+find_package(magic_enum 0.9.7 REQUIRED)
+get_target_property(DLPACK_INCLUDE_DIRS dlpack::dlpack INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(TL_EXPECTED_INCLUDE_DIRS tl::expected INTERFACE_INCLUDE_DIRECTORIES)
+get_target_property(MAGIC_ENUM_INCLUDE_DIRS magic_enum::magic_enum INTERFACE_INCLUDE_DIRECTORIES)
+
 set(holoinfer_src
     infer/trt/core.cpp
     infer/trt/utils.cpp
@@ -73,9 +82,9 @@ target_include_directories(${PROJECT_NAME}
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/manager>
     PUBLIC
-        $<BUILD_INTERFACE:${tl-expected_SOURCE_DIR}/include>
-        $<BUILD_INTERFACE:${dlpack_SOURCE_DIR}/include>
-        $<BUILD_INTERFACE:${magic_enum_SOURCE_DIR}/include>
+        ${TL_EXPECTED_INCLUDE_DIRS}
+        ${DLPACK_INCLUDE_DIRS}
+        ${MAGIC_ENUM_INCLUDE_DIRS}
 )
 
 target_link_libraries(${PROJECT_NAME}

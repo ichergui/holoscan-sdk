@@ -13,20 +13,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-include(${rapids-cmake-dir}/cpm/find.cmake)
-
-rapids_cpm_find(concurrent_queue 1.0.4
-    GLOBAL_TARGETS concurrent_queue
-    BUILD_EXPORT_SET ${HOLOSCAN_PACKAGE_NAME}-exports
-    CPM_ARGS
-
-    GITHUB_REPOSITORY cameron314/concurrentqueue
-    GIT_TAG v1.0.4
-    GIT_SHALLOW TRUE
-
-    EXCLUDE_FROM_ALL
-)
-
-# Set 'concurrent_queue_SOURCE_DIR' with PARENT_SCOPE so that
-# root project can use it to include headers
-set(concurrent_queue_SOURCE_DIR ${concurrent_queue_SOURCE_DIR} PARENT_SCOPE)
+rapids_find_package(concurrentqueue 1.0.0 REQUIRED)

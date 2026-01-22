@@ -15,18 +15,6 @@
 
 set(PROJECT_NAME holoviz_demo)
 
-# fetch the dependencies
-include(FetchContent)
-
-# stb
-FetchContent_Declare(
-    stb
-    GIT_REPOSITORY https://github.com/nothings/stb.git
-    GIT_TAG af1a5bc352164740c1cc1354942b1c6b72eacb8a
-    GIT_PROGRESS TRUE
-    )
-FetchContent_MakeAvailable(stb)
-
 add_executable(${PROJECT_NAME})
 
 target_sources(${PROJECT_NAME}
@@ -36,7 +24,7 @@ target_sources(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME}
     PRIVATE
-        ${stb_SOURCE_DIR}
+        ${stb_INCLUDE_DIRS}
     )
 
 target_link_libraries(${PROJECT_NAME}

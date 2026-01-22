@@ -16,15 +16,25 @@
 # Note: The MatX library requires rapids-cmake version 24.12, which has a minimum CMake version
 # requirement of 3.26.4 (see https://github.com/rapidsai/rapids-cmake/pull/627).
 
-# https://github.com/rapidsai/rapids-cmake#installation
-if(NOT EXISTS ${CMAKE_BINARY_DIR}/RAPIDS.cmake)
-file(DOWNLOAD https://raw.githubusercontent.com/rapidsai/rapids-cmake/branch-25.10/RAPIDS.cmake
-     ${CMAKE_BINARY_DIR}/RAPIDS.cmake
-)
+set(CPM_DOWNLOAD_VERSION 0.40.2)
+set(CPM_DOWNLOAD_LOCATION "${CPM_SOURCE_CACHE}/cpm/CPM_${CPM_DOWNLOAD_VERSION}.cmake")
+message(STATUS "CPM download location: ${CPM_DOWNLOAD_LOCATION}")
+
+if(NOT EXISTS "${RAPIDS_CMAKE_DIR}/RAPIDS.cmake")
+  message(FATAL_ERROR "Required RAPIDS.cmake does not exist!")
 endif()
 
-set(rapids-cmake-version 25.10)
-include(${CMAKE_BINARY_DIR}/RAPIDS.cmake)
+set(rapids-cmake_POPULATED "TRUE")
+if(NOT rapids-cmake-version)
+  set(rapids-cmake-version "25.10")
+endif()
+if(NOT rapids-cmake-branch)
+  set(rapids-cmake-branch "branch-25.10")
+endif()
+set(rapids-cmake-dir "${RAPIDS_CMAKE_DIR}/rapids-cmake")
+message(STATUS "Rapids cmake DIR: ${rapids-cmake-dir}")
+list(APPEND CMAKE_MODULE_PATH "${rapids-cmake-dir}")
+include("${RAPIDS_CMAKE_DIR}/RAPIDS.cmake")
 
 include(rapids-cmake)
 include(rapids-cpm)

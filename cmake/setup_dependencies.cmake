@@ -15,12 +15,6 @@
 
 list(APPEND CMAKE_MESSAGE_CONTEXT "deps")
 
-# Disable FetchContent_Populate deprecation warnings for older CPM version
-# See: https://cmake.org/cmake/help/latest/policy/CMP0169.html
-# TODO: Re-enable this warning when we update rapids-cmake
-cmake_policy(SET CMP0169 OLD)
-set(CMAKE_POLICY_DEFAULT_CMP0169 OLD)
-
 function(superbuild_depend module_name)
     cmake_parse_arguments(PARSE_ARGV 1 _SUPER_BUILD "" "COMPONENT" "")
     # Set CMAKE_INSTALL_DEFAULT_COMPONENT_NAME before including .cmake file

@@ -27,7 +27,7 @@
 #include <string>
 #include <utility>
 
-#include "magic_enum.hpp"
+#include "magic_enum/magic_enum.hpp"
 
 #include "holoscan/core/component_spec.hpp"
 #include "holoscan/core/domain/tensor.hpp"

@@ -18,29 +18,17 @@ include(GNUInstallDirs)
 
 find_package(Vulkan REQUIRED)
 
-set(imgui_TAG "f3373780668fba1f9bd64c208d05c20b781c9a39")
-FetchContent_Declare(
-  imgui
-  GIT_REPOSITORY https://github.com/ocornut/imgui.git
-  GIT_TAG "${imgui_TAG}"
-  GIT_PROGRESS TRUE
-  PATCH_COMMAND git apply "${CMAKE_CURRENT_SOURCE_DIR}/imgui.patch" || true
-  )
-
-message(STATUS "Fetching imgui@${imgui_TAG}")
-FetchContent_MakeAvailable(imgui)
-
 add_library(imgui_backend STATIC)
 
 target_sources(imgui_backend
   PRIVATE
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_glfw.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp
+    ${IMGUI_SOURCE_DIR}/backends/imgui_impl_glfw.cpp
+    ${IMGUI_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp
   )
 
 target_include_directories(imgui_backend
   PUBLIC
-    ${imgui_SOURCE_DIR}
+    ${IMGUI_SOURCE_DIR}
   )
 
 target_compile_definitions(imgui_backend
@@ -62,39 +50,19 @@ add_library(holoscan::viz::imgui ALIAS holoviz_imgui)
 
 target_sources(holoviz_imgui
   PRIVATE
-    ${imgui_SOURCE_DIR}/imgui.cpp
-    ${imgui_SOURCE_DIR}/imgui_draw.cpp
-    ${imgui_SOURCE_DIR}/imgui_tables.cpp
-    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
-    ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
+    ${IMGUI_SOURCE_DIR}/imgui.cpp
+    ${IMGUI_SOURCE_DIR}/imgui_draw.cpp
+    ${IMGUI_SOURCE_DIR}/imgui_tables.cpp
+    ${IMGUI_SOURCE_DIR}/imgui_widgets.cpp
+    ${IMGUI_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
   )
 
 target_include_directories(holoviz_imgui
   PUBLIC
-    $<BUILD_INTERFACE:${imgui_SOURCE_DIR}>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>/holoviz/imgui
+    $<BUILD_INTERFACE:${IMGUI_SOURCE_DIR}>
   )
 
 set_target_properties(holoviz_imgui
   PROPERTIES POSITION_INDEPENDENT_CODE ON
   EXPORT_NAME viz::imgui
-  )
-
-install(
-  FILES
-    ${imgui_SOURCE_DIR}/imconfig.h
-    ${imgui_SOURCE_DIR}/imgui_internal.h
-    ${imgui_SOURCE_DIR}/imgui.h
-    ${imgui_SOURCE_DIR}/imstb_rectpack.h
-    ${imgui_SOURCE_DIR}/imstb_textedit.h
-    ${imgui_SOURCE_DIR}/imstb_truetype.h
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoviz/imgui
-  COMPONENT "holoscan-dependencies"
-  )
-
-install(
-  FILES
-    ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.h
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoviz/imgui/misc/cpp
-  COMPONENT "holoscan-dependencies"
   )

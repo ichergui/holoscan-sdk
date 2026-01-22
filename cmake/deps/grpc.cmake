@@ -75,7 +75,7 @@ endfunction()
 # GRPC_CPP_EXECUTABLE - the path to the grpc_cpp_plugin executable
 
 set(protobuf_MODULE_COMPATIBLE TRUE)
-find_package(Protobuf CONFIG REQUIRED)
+find_package(Protobuf REQUIRED)
 message(STATUS "Using protobuf ${Protobuf_VERSION}")
 
 if(CMAKE_CROSSCOMPILING)
@@ -83,6 +83,14 @@ if(CMAKE_CROSSCOMPILING)
 else()
     get_target_property(PROTOC_EXECUTABLE protobuf::protoc LOCATION)
 endif()
+
+# Workaround of https://github.com/protocolbuffers/protobuf/issues/18307
+# The latest (BSD variants) protobuf builds are forcibly bound to libupd, so
+# find_package(gRPC...) will fail with
+#     Targets not yet defined: protobuf::libupb
+# Try to satisfy it temporally.
+#
+add_library(protobuf::libupb STATIC IMPORTED)
 
 # Find gRPC installation
 # Looks for gRPCConfig.cmake file installed by gRPC's cmake installation.

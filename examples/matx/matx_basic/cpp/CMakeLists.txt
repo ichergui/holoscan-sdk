@@ -13,6 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+find_package(matx 0.9.1 REQUIRED)
+
 # Create examples
 add_executable(matx_basic
   matx_basic.cu
@@ -20,7 +22,7 @@ add_executable(matx_basic
 target_link_libraries(matx_basic
   PUBLIC
   holoscan::core
-  holoscan::matx
+  matx::matx
 )
 
 # Suppress NVCC warning from CLI11 third-party library

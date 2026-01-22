@@ -19,8 +19,10 @@ add_executable(distributed_pose_tree
 )
 target_link_libraries(distributed_pose_tree
   PUBLIC
-  holoscan::core
-  holoscan::pose_tree
+    holoscan::core
+    holoscan::pose_tree
+  PRIVATE
+    ucxx::ucxx
 )
 
 # Copy config file

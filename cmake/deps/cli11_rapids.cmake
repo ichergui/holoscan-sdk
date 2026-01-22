@@ -14,20 +14,4 @@
 # limitations under the License.
 #
 
-# https://docs.rapids.ai/api/rapids-cmake/stable/command/rapids_find_package.html#
-include(${rapids-cmake-dir}/cpm/find.cmake)
-
-rapids_cpm_find(CLI11 2.3.2
-    GLOBAL_TARGETS CLI11
-
-    CPM_ARGS
-
-    GITHUB_REPOSITORY CLIUtils/CLI11
-    GIT_TAG v2.3.2
-    GIT_SHALLOW TRUE
-    EXCLUDE_FROM_ALL
-)
-
-# Set 'cli11_SOURCE_DIR' with PARENT_SCOPE so that
-# root project can use it to include headers
-set(cli11_SOURCE_DIR ${CLI11_SOURCE_DIR} PARENT_SCOPE)
+rapids_find_package(CLI11 2.3.2 REQUIRED)

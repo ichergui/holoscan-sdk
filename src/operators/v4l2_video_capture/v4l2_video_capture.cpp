@@ -35,7 +35,7 @@
 #include <utility>
 #include <vector>
 
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 
 #include "holoscan/core/execution_context.hpp"
 #include "holoscan/core/resources/gxf/allocator.hpp"

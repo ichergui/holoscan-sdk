@@ -25,7 +25,7 @@
 #include <common/fixed_vector.hpp>
 #include <gxf/core/entity.hpp>
 #include <gxf/std/resources.hpp>  // GPUDevice
-#include <magic_enum.hpp>
+#include <magic_enum/magic_enum.hpp>
 
 #include "holoscan/core/gxf/gxf_utils.hpp"
 #include "holoscan/logger/logger.hpp"
