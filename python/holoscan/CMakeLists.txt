@@ -54,9 +54,8 @@ function(holoscan_pybind11_module pybind11_module_name)
         "\$ORIGIN/${wheel_lib_relative_path}"   # in our python wheel
     )
     list(JOIN _rpath ":" _rpath)
-    set_property(TARGET ${module_target}
-        APPEND PROPERTY BUILD_RPATH ${_rpath}
-    )
+    set_target_properties(${module_target} PROPERTIES INSTALL_RPATH ${_rpath})
+    set_target_properties(${module_target} PROPERTIES BUILD_WITH_INSTALL_RPATH ON)
     unset(_rpath)
 
     # make submodule folder
