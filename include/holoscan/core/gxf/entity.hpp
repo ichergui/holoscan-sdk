@@ -74,7 +74,7 @@ class Entity : public nvidia::gxf::Entity {
     // Try to get nvidia::gxf::Tensor from GXF Entity.
     gxf_tid_t tid;
     auto tid_result =
-        GxfComponentTypeId(context(), nvidia::TypenameAsString<nvidia::gxf::Tensor>(), &tid);
+        GxfComponentTypeId(context(), TypenameAsString<nvidia::gxf::Tensor>(), &tid);
     if (tid_result != GXF_SUCCESS) {
       if (log_errors) {
         HOLOSCAN_LOG_ERROR("Unable to get component type id from 'nvidia::gxf::Tensor' (error: {})",
@@ -114,7 +114,7 @@ class Entity : public nvidia::gxf::Entity {
   void add(const std::shared_ptr<DataT>& data, const char* name = nullptr) {
     gxf_tid_t tid;
     HOLOSCAN_GXF_CALL_FATAL(
-        GxfComponentTypeId(context(), nvidia::TypenameAsString<nvidia::gxf::Tensor>(), &tid));
+        GxfComponentTypeId(context(), TypenameAsString<nvidia::gxf::Tensor>(), &tid));
 
     gxf_uid_t cid;
     HOLOSCAN_GXF_CALL_FATAL(GxfComponentAdd(context(), eid(), tid, name, &cid));

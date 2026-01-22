@@ -49,7 +49,7 @@ nvidia::gxf::Handle<nvidia::gxf::VideoBuffer> get_videobuffer(Entity entity, con
 
   gxf_tid_t tid;
   auto tid_result = GxfComponentTypeId(
-      entity.context(), nvidia::TypenameAsString<nvidia::gxf::VideoBuffer>(), &tid);
+      entity.context(), TypenameAsString<nvidia::gxf::VideoBuffer>(), &tid);
   if (tid_result != GXF_SUCCESS) {
     throw std::runtime_error(
         fmt::format("Unable to get component type id: (error: {})", GxfResultStr(tid_result)));

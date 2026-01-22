@@ -240,7 +240,7 @@ inline gxf_uid_t find_component_handle(gxf_context_t context, gxf_uid_t componen
 
   // Get the type id of the component we are are looking for.
   gxf_tid_t tid;
-  const gxf_result_t result_2 = GxfComponentTypeId(context, ::nvidia::TypenameAsString<S>(), &tid);
+  const gxf_result_t result_2 = GxfComponentTypeId(context, TypenameAsString<S>(), &tid);
   if (result_2 != GXF_SUCCESS) {
     return 0;
   }
