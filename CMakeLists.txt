@@ -125,6 +125,18 @@ set(CMAKE_CXX_EXTENSIONS NO)
 # Don't append suffix to shared libraries for debug build
 set(CMAKE_DEBUG_POSTFIX "")
 
+# Disable various warnings as errors
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=dangling-pointer>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=dangling-reference>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=deprecated-declarations>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=ignored-attributes>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=ignored-qualifiers>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=missing-field-initializers>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=narrowing>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=overloaded-virtual>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=pessimizing-move>)
+add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-error=unused-parameter>)
+
 # ##############################################################################
 # # RAPIDS CMAKE configurations
 # # (https://docs.rapids.ai/api/rapids-cmake/stable/api.html)

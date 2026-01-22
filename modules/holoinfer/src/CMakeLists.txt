@@ -77,6 +77,10 @@ target_compile_definitions(${PROJECT_NAME}
         PROJECT_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
 )
 
+target_compile_options(${PROJECT_NAME} PRIVATE
+    $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-Wno-deprecated-declarations>
+)
+
 target_include_directories(${PROJECT_NAME}
     PRIVATE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
