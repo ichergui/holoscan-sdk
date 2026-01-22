@@ -127,6 +127,10 @@ target_link_libraries(${PROJECT_NAME}
 #     get rid of the holoscan::infer_utils target which could be merged back in holoinfer. The point
 #     of this comment was to highlight the current architecture which can appear confusing otherwise.
 
+target_compile_options(${PROJECT_NAME} PRIVATE
+    $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-Wno-error=deprecated-declarations>
+)
+
 if(HOLOSCAN_BUILD_LIBTORCH)
     # no target_link_libraries to holoinfer_torch: we dlopen it as a plugin
     target_compile_definitions(${PROJECT_NAME} PUBLIC "HOLOINFER_TORCH_ENABLED")

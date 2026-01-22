@@ -826,7 +826,7 @@ void Vulkan::Impl::end_transfer_pass() {
   // submit staged transfers
   const vk::Result result =
       vk::Result(nvvk_.transfer_batch_submission_.execute(transfer_job.fence_.get(), 0b0000'0001));
-  vk::resultCheck(result, "Failed to execute batch submission");
+  vk::detail::resultCheck(result, "Failed to execute batch submission");
 
   // next graphics submission must wait for transfer completion
   nvvk_.batch_submission_.enqueueWait(transfer_job.semaphore_.get(),
@@ -895,7 +895,7 @@ void Vulkan::Impl::cleanup_transfer_jobs() {
 
         it->fence_triggered_ = true;
       } else if (result != vk::Result::eNotReady) {
-        vk::resultCheck(result, "Failed to get upload fence status");
+        vk::detail::resultCheck(result, "Failed to get upload fence status");
       }
     }
 
@@ -913,7 +913,7 @@ void Vulkan::Impl::cleanup_transfer_jobs() {
           it = next;
           continue;
         } else if (result != vk::Result::eNotReady) {
-          vk::resultCheck(result, "Failed to get frame fence status");
+          vk::detail::resultCheck(result, "Failed to get frame fence status");
         }
       } else {
         // this is a stale transfer buffer (no end_transfer_pass()?), remove it
@@ -946,7 +946,7 @@ void Vulkan::Impl::prepare_frame() {
   if (result != vk::Result::eSuccess) {
     // This allows Aftermath to do things and exit below
     usleep(1000);
-    vk::resultCheck(result, "Failed to wait for frame fences");
+    vk::detail::resultCheck(result, "Failed to wait for frame fences");
     exit(-1);
   }
 
@@ -978,7 +978,7 @@ void Vulkan::Impl::submit_frame() {
 
   const vk::Result result =
       vk::Result(nvvk_.batch_submission_.execute(wait_fences_[image_index].get(), 0b0000'0001));
-  vk::resultCheck(result, "Failed to execute batch submission");
+  vk::detail::resultCheck(result, "Failed to execute batch submission");
 
   // Presenting frame
   fb_sequence_->present(queue_gct_);
@@ -2251,7 +2251,7 @@ void Vulkan::Impl::read_framebuffer(Vulkan* vulkan, ImageFormat fmt, uint32_t wi
     if (result != vk::Result::eSuccess) {
       // This allows Aftermath to do things and exit below
       usleep(1000);
-      vk::resultCheck(result, "Failed to wait for frame fences");
+      vk::detail::resultCheck(result, "Failed to wait for frame fences");
       exit(-1);
     }
 
@@ -2308,7 +2308,7 @@ void Vulkan::Impl::read_framebuffer(Vulkan* vulkan, ImageFormat fmt, uint32_t wi
   // submit the command buffer
   const vk::Result result =
       vk::Result(nvvk_.batch_submission_.execute(read_job.fence_.get(), 0b0000'0001));
-  vk::resultCheck(result, "Failed to execute batch submission");
+  vk::detail::resultCheck(result, "Failed to execute batch submission");
 
   // copy the buffer to CUDA memory
   {
@@ -2396,7 +2396,7 @@ bool Vulkan::Impl::wait_for_present(uint64_t present_id, uint64_t timeout_ns) {
   if (result == vk::Result::eTimeout) {
     return false;
   }
-  vk::resultCheck(result, "Failed to wait for present");
+  vk::detail::resultCheck(result, "Failed to wait for present");
   return true;
 }
 
@@ -2420,7 +2420,7 @@ bool Vulkan::Impl::wait_for_display_event(DisplayEventType display_event_type,
   if (result == vk::Result::eTimeout) {
     return false;
   }
-  vk::resultCheck(result, "Failed to wait for display event");
+  vk::detail::resultCheck(result, "Failed to wait for display event");
   return true;
 }
 
