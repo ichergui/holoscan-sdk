@@ -448,14 +448,6 @@ endif()"
         endif()
 endforeach()
 
-if(HOLOSCAN_BUILD_PYTHON AND GXF_PYTHON_MODULE_PATH)
-  install(
-    DIRECTORY ${GXF_PYTHON_MODULE_PATH}
-    DESTINATION python/${HOLOSCAN_INSTALL_LIB_DIR}
-    COMPONENT "holoscan-gxf_libs"
-  )
-endif()
-
 # Install CMake scripts to download data from NGC so it can be reused by HoloHub
 install(FILES "${CMAKE_SOURCE_DIR}/cmake/modules/HoloscanDownloadData.cmake"
 DESTINATION "${HOLOSCAN_INSTALL_LIB_DIR}/cmake/holoscan"
